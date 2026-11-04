@@ -113,168 +113,145 @@ export const HeroSection = ({ data, onContactClick, onResumeClick }: HeroSection
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="lg:hidden w-full"
+          className="lg:hidden w-full space-y-6 relative"
         >
-          <div className="relative rounded-3xl bg-gradient-to-b from-[#001428]/95 via-[#000d1a]/98 to-[#00162b]/95 border border-[#00e5ff]/25 p-4 sm:p-5 backdrop-blur-2xl shadow-[0_12px_45px_rgba(0,0,0,0.7),0_0_25px_rgba(0,229,255,0.1)] overflow-hidden space-y-3.5 sm:space-y-4">
-            {/* Top Cyan Laser Accent line */}
-            <div className="absolute top-0 left-6 right-6 h-[2px] bg-gradient-to-r from-transparent via-[#00e5ff] to-transparent shadow-[0_0_10px_#00e5ff]" />
+          {/* Subtle Ambient Backlight - Seamlessly blending with geometric background */}
+          <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#00e5ff]/10 rounded-full blur-[80px] pointer-events-none -z-10" />
 
-            {/* Tech Corner HUD Brackets */}
-            <div className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[#00e5ff]/40 pointer-events-none" />
-            <div className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[#00e5ff]/40 pointer-events-none" />
-            <div className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-[#00e5ff]/40 pointer-events-none" />
-            <div className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-[#00e5ff]/40 pointer-events-none" />
-
-            {/* 1. App Top Status Bar */}
-            <motion.div variants={itemVariants} className="flex items-center justify-between gap-2 pt-0.5">
-              {available ? (
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/30 shadow-[0_0_10px_rgba(0,255,136,0.15)]">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff88] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00ff88]" />
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#00ff88] uppercase tracking-wider">
-                    {availabilityLabel}
-                  </span>
-                </div>
-              ) : (
-                <div />
-              )}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#00e5ff]/10 border border-[#00e5ff]/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00e5ff]" />
-                <span className="text-[9px] font-mono font-bold text-[#00e5ff] uppercase tracking-widest">
-                  AI-ML SYS • ACTIVE
+          {/* 1. Status Bar */}
+          <motion.div variants={itemVariants} className="flex items-center justify-between gap-2">
+            {available ? (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/25 shadow-[0_0_12px_rgba(0,255,136,0.15)]">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff88] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00ff88]" />
+                </span>
+                <span className="text-[10px] font-mono font-bold text-[#00ff88] uppercase tracking-wider">
+                  {availabilityLabel}
                 </span>
               </div>
-            </motion.div>
+            ) : (
+              <div />
+            )}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#00e5ff]/10 border border-[#00e5ff]/25 shadow-[0_0_12px_rgba(0,229,255,0.1)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00e5ff] animate-pulse" />
+              <span className="text-[9px] font-mono font-bold text-[#00e5ff] uppercase tracking-widest">
+                AI-ML SYS • ACTIVE
+              </span>
+            </div>
+          </motion.div>
 
-            {/* 2. Developer Identity (Clean, App-like, NO PHOTO) */}
-            <motion.div variants={itemVariants} className="space-y-1.5 text-left">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[rgba(0,229,255,0.08)] border border-[rgba(0,229,255,0.25)] text-[#00e5ff] text-[10px] font-bold tracking-widest uppercase">
-                <span>👋</span> Hey, I&apos;m
-              </div>
+          {/* 2. Developer Identity */}
+          <motion.div variants={itemVariants} className="space-y-2 text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(0,229,255,0.08)] border border-[rgba(0,229,255,0.25)] text-[#00e5ff] text-xs font-bold tracking-widest uppercase backdrop-blur-sm shadow-[0_0_12px_rgba(0,229,255,0.1)]">
+              <span>👋</span> Hey, I&apos;m
+            </div>
 
-              <h1 className="text-3xl sm:text-4xl font-black font-display tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#00b4d8] via-[#00e5ff] to-[#80deea] leading-tight text-glow">
-                {name}
-              </h1>
+            <h1 className="text-4xl sm:text-5xl font-black font-display tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#00b4d8] via-[#00e5ff] to-[#80deea] leading-[1.1] text-glow">
+              {name}
+            </h1>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <span className="text-sm sm:text-base font-semibold text-[#00e5ff] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#00e5ff]" />
-                  {role}
+            <div className="flex items-center gap-2 pt-0.5">
+              <span className="text-base sm:text-lg font-semibold text-[#00e5ff] flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#00e5ff]" />
+                {role}
+              </span>
+            </div>
+          </motion.div>
+
+          {/* 3. Rotating Dynamic Bio / Tagline */}
+          <motion.div variants={itemVariants} className="min-h-[3rem] flex items-center border-l-2 border-[#00e5ff]/50 pl-3.5 py-0.5">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={taglineIndex}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 8 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+                className="text-sm sm:text-base text-[#80deea]/90 leading-relaxed font-normal"
+              >
+                {taglines[taglineIndex]}
+              </motion.p>
+            </AnimatePresence>
+          </motion.div>
+
+          {/* 4. Touch-Optimized Primary Action Buttons */}
+          <motion.div variants={itemVariants} className="grid grid-cols-2 gap-3 pt-1 w-full">
+            <button
+              onClick={onContactClick}
+              className="btn-cyber flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold uppercase tracking-wide text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)]"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={onResumeClick}
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-[#00e5ff] text-[#00e5ff] bg-[#001428]/60 hover:bg-[#00e5ff] hover:text-[#000d1a] active:scale-95 transition-all font-bold uppercase tracking-wide text-xs sm:text-sm shadow-[0_0_12px_rgba(0,229,255,0.15)] backdrop-blur-sm"
+            >
+              <Download className="w-4 h-4" /> Resume
+            </button>
+          </motion.div>
+
+          {/* 5. Metrics Telemetry Grid */}
+          {stats.length > 0 && (
+            <motion.div variants={itemVariants} className="space-y-2.5 pt-2">
+              <div className="flex items-center justify-between px-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#80deea]/80 flex items-center gap-1.5 font-bold">
+                  <Activity className="w-3.5 h-3.5 text-[#00e5ff]" /> METRICS TELEMETRY
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#001f3f]/80 border border-[#00e5ff]/25 text-[10px] font-mono text-[#80deea] font-medium">
-                  Problem Solver
+                <span className="text-[9px] font-mono text-[#00ff88] uppercase tracking-wider font-semibold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-pulse" /> SYNCED
                 </span>
               </div>
-            </motion.div>
 
-            {/* 3. App Status / Dynamic Bio Console */}
-            <motion.div variants={itemVariants} className="rounded-xl bg-[#000d1a]/90 border border-[#00e5ff]/20 p-3 shadow-inner relative overflow-hidden">
-              {/* Console mini indicator lights */}
-              <div className="flex items-center gap-1 absolute top-2 right-2.5 opacity-50">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00ff88]" />
-              </div>
-              <div className="flex items-start gap-2.5 pr-8">
-                <div className="shrink-0 p-1 rounded-md bg-[#00e5ff]/10 border border-[#00e5ff]/25 text-[#00e5ff] mt-0.5">
-                  <Terminal className="w-3.5 h-3.5" />
-                </div>
-                <div className="flex-1 min-h-[2.5rem] flex items-center">
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={taglineIndex}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.35, ease: 'easeInOut' }}
-                      className="text-xs sm:text-sm text-[#80deea] font-sans leading-relaxed"
+              <div className="grid grid-cols-2 gap-2.5">
+                {stats.map((stat, idx) => {
+                  const icons = [Code2, Trophy, Cpu, Zap];
+                  const StatIcon = icons[idx % icons.length];
+                  return (
+                    <div
+                      key={idx}
+                      className="relative rounded-xl bg-[rgba(0,20,40,0.55)] border border-[rgba(0,229,255,0.18)] p-3 flex flex-col justify-between overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.25)] backdrop-blur-sm group hover:border-[#00e5ff]/40 transition-colors"
                     >
-                      {taglines[taglineIndex]}
-                    </motion.p>
-                  </AnimatePresence>
-                </div>
+                      {/* Subtle Top Accent Shimmer */}
+                      <div className="absolute top-0 left-2 right-2 h-[1px] bg-gradient-to-r from-transparent via-[#00e5ff]/30 to-transparent" />
+
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] text-[#80deea] font-mono font-bold uppercase tracking-wider line-clamp-1">
+                          {stat.label}
+                        </span>
+                        <StatIcon className="w-3.5 h-3.5 text-[#00e5ff]/80 shrink-0" />
+                      </div>
+                      <h4 className="text-2xl font-black font-display text-[#00e5ff] text-glow leading-none">
+                        <AnimatedCounter value={stat.value ?? undefined} />
+                      </h4>
+                    </div>
+                  );
+                })}
               </div>
             </motion.div>
+          )}
 
-            {/* 4. Touch-Optimized App Action Bar */}
-            <motion.div variants={itemVariants} className="grid grid-cols-2 gap-2.5 pt-0.5 w-full">
-              <button
-                onClick={onContactClick}
-                className="btn-cyber flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold uppercase tracking-wide text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_16px_rgba(0,229,255,0.4)]"
-              >
-                Let&apos;s Talk
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={onResumeClick}
-                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#00e5ff] text-[#00e5ff] bg-[#001326]/75 hover:bg-[#00e5ff] hover:text-[#000d1a] active:scale-95 transition-all font-bold uppercase tracking-wide text-xs sm:text-sm shadow-[0_0_12px_rgba(0,229,255,0.15)]"
-              >
-                <Download className="w-3.5 h-3.5" /> Resume
-              </button>
+          {/* 6. Quick Connect Social Row */}
+          {socialLinks.length > 0 && (
+            <motion.div variants={itemVariants} className="pt-2 flex items-center justify-center gap-3">
+              {socialLinks.map((link, idx) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={idx}
+                    href={link.href ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full border border-[rgba(0,229,255,0.25)] bg-[rgba(0,20,40,0.6)] backdrop-blur-sm flex items-center justify-center text-[#80deea] hover:text-[#00e5ff] hover:border-[#00e5ff] hover:shadow-[0_0_15px_rgba(0,229,255,0.4)] active:scale-90 transition-all"
+                    aria-label={link.label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
             </motion.div>
-
-            {/* 5. App Telemetry Widget (2x2 Grid) */}
-            {stats.length > 0 && (
-              <motion.div variants={itemVariants} className="space-y-2 pt-1">
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#80deea]/80 flex items-center gap-1.5 font-bold">
-                    <Activity className="w-3 h-3 text-[#00e5ff]" /> METRICS TELEMETRY
-                  </span>
-                  <span className="text-[9px] font-mono text-[#00ff88] uppercase tracking-wider font-semibold">
-                    ● SYNCED
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  {stats.map((stat, idx) => {
-                    const icons = [Code2, Trophy, Cpu, Zap];
-                    const StatIcon = icons[idx % icons.length];
-                    return (
-                      <div
-                        key={idx}
-                        className="relative rounded-xl bg-[#000d1a]/90 border border-[#00e5ff]/20 p-2.5 sm:p-3 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_0_rgba(0,229,255,0.1)] group hover:border-[#00e5ff]/50 transition-colors"
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-[9px] sm:text-[10px] text-[#80deea] font-mono font-bold uppercase tracking-wider line-clamp-1">
-                            {stat.label}
-                          </span>
-                          <StatIcon className="w-3.5 h-3.5 text-[#00e5ff]/75 shrink-0" />
-                        </div>
-                        <h4 className="text-xl sm:text-2xl font-black font-display text-[#00e5ff] text-glow leading-none">
-                          <AnimatedCounter value={stat.value ?? undefined} />
-                        </h4>
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-
-            {/* 6. App Quick Connect Dock */}
-            {socialLinks.length > 0 && (
-              <motion.div variants={itemVariants} className="pt-1 flex items-center justify-center">
-                <div className="inline-flex items-center gap-3 p-1.5 px-4 rounded-full bg-[#000d1a]/90 border border-[#00e5ff]/25 backdrop-blur-md shadow-[0_0_15px_rgba(0,229,255,0.12)]">
-                  {socialLinks.map((link, idx) => {
-                    const Icon = link.icon;
-                    return (
-                      <a
-                        key={idx}
-                        href={link.href ?? undefined}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full border border-[rgba(0,229,255,0.3)] bg-[#001326] flex items-center justify-center text-[#80deea] hover:text-[#00e5ff] hover:border-[#00e5ff] hover:shadow-[0_0_12px_rgba(0,229,255,0.5)] active:scale-90 transition-all"
-                        aria-label={link.label}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-          </div>
+          )}
         </motion.div>
 
         {/* ============================================================ */}
