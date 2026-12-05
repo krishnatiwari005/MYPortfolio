@@ -217,6 +217,16 @@ body::before {
   }
 }
 
+/* Infinite floating circular gallery (Left to Right - Hardware Accelerated Butter-Smooth Flow) */
+@keyframes float-gallery-ltr {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-float-gallery {
   display: flex;
   width: max-content;
@@ -230,8 +240,23 @@ body::before {
   transform-style: preserve-3d;
 }
 
+.animate-float-gallery-ltr {
+  display: flex;
+  width: max-content;
+  animation: float-gallery-ltr 35s linear infinite;
+  will-change: transform;
+  transform: translate3d(-100%, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
 .pause-on-hover:hover .animate-float-gallery,
-.animate-float-gallery:hover {
+.animate-float-gallery:hover,
+.pause-on-hover:hover .animate-float-gallery-ltr,
+.animate-float-gallery-ltr:hover {
   animation-play-state: paused;
 }
 
@@ -298,6 +323,12 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gallery {
     animation: none;
+    overflow-x: auto;
+  }
+
+  .animate-float-gallery-ltr {
+    animation: none;
+    transform: none;
     overflow-x: auto;
   }
 }

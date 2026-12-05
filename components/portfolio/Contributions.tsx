@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { Hero } from '@/types';
-import { Activity, Terminal } from 'lucide-react';
+import type { LeetCodeBadge } from '@/lib/leetcode';
+import { Activity, Award, Terminal } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Card from '../ui/card';
 
@@ -18,6 +19,7 @@ export interface ContributionsProps {
 
 export const Contributions = ({ hero }: ContributionsProps) => {
   const [mounted, setMounted] = useState(false);
+  const [leetcodeBadges, setLeetcodeBadges] = useState<LeetCodeBadge[]>([]);
   useEffect(() => setMounted(true), []);
 
   const getUsernameFromUrl = (url: string | null): string | null => {
@@ -28,6 +30,28 @@ export const Contributions = ({ hero }: ContributionsProps) => {
 
   const githubUsername = getUsernameFromUrl(hero?.github_url ?? null);
   const leetcodeUsername = getUsernameFromUrl(hero?.leetcode_url ?? null);
+
+  useEffect(() => {
+    if (!leetcodeUsername) return;
+    const controller = new AbortController();
+
+    fetch(`/api/leetcode/badges?username=${encodeURIComponent(leetcodeUsername)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.badges)) {
+          setLeetcodeBadges(data.badges);
+        }
+      })
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
+          console.warn('[LeetCode Badges] Failed to load badges:', err);
+        }
+      });
+
+    return () => controller.abort();
+  }, [leetcodeUsername]);
 
   if (!githubUsername && !leetcodeUsername) {
     return null; // Nothing to show
@@ -152,7 +176,7 @@ export const Contributions = ({ hero }: ContributionsProps) => {
               <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-[#ff00ff]/60 group-hover:border-[#ff00ff] transition-all z-20" />
               <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-[#ff00ff]/60 group-hover:border-[#ff00ff] transition-all z-20" />
 
-              <div className="p-8 md:p-10 rounded-2xl border border-[#ff00ff]/20 bg-[#001a33]/80 backdrop-blur-md shadow-[0_0_30px_rgba(255,0,255,0.08)] flex flex-col items-center group-hover:border-[#ff00ff]/40 transition-all">
+              <div className={`relative p-8 md:p-10 rounded-2xl border border-[#ff00ff]/20 bg-[#001a33]/80 backdrop-blur-md shadow-[0_0_30px_rgba(255,0,255,0.08)] flex flex-col items-center group-hover:border-[#ff00ff]/40 transition-all ${leetcodeBadges.length > 0 ? 'pb-24 sm:pb-28 md:pb-28' : ''}`}>
                 <div className="flex flex-wrap items-center gap-3 gap-y-2 mb-8 w-full justify-between border-b border-[#ff00ff]/10 pb-4">
                   <div className="flex items-center gap-3">
                     <Terminal className="w-5 h-5 text-[#ff00ff]" />
@@ -181,6 +205,87 @@ export const Contributions = ({ hero }: ContributionsProps) => {
                     />
                   </div>
                 </div>
+
+                {/* Live LeetCode Badges Floating Overlay Strip (Left to Right) */}
+                {leetcodeBadges.length > 0 && (() => {
+                  const repeatCount = Math.max(2, Math.ceil(10 / leetcodeBadges.length));
+                  const trackBadges = Array.from({ length: repeatCount }, () => leetcodeBadges).flat();
+                  const trackDuration = `${Math.max(24, trackBadges.length * 3.5)}s`;
+                  const profileHref = hero?.leetcode_url || `https://leetcode.com/u/${leetcodeUsername}/`;
+
+                  const renderBadgeCard = (badge: LeetCodeBadge, key: string) => (
+                    <a
+                      key={key}
+                      href={profileHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={badge.hoverText || badge.displayName}
+                      className="group/badge flex items-center gap-2.5 shrink-0 px-3.5 py-2 rounded-xl bg-[#000d1a]/90 border border-[#ff00ff]/30 hover:border-[#ff00ff] backdrop-blur-md shadow-[0_0_18px_rgba(255,0,255,0.18)] hover:shadow-[0_0_26px_rgba(255,0,255,0.45)] hover:-translate-y-0.5 transition-all duration-300"
+                      style={{ transform: 'translateZ(0)' }}
+                    >
+                      <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center">
+                        <img
+                          src={badge.icon}
+                          alt={badge.displayName}
+                          className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(255,0,255,0.4)] group-hover/badge:scale-110 transition-transform duration-300"
+                          loading="lazy"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (badge.iconGif && img.src !== badge.iconGif) {
+                              img.src = badge.iconGif;
+                            }
+                          }}
+                        />
+                      </div>
+                      <div className="flex flex-col min-w-0 pr-1">
+                        <span className="text-[11px] sm:text-xs font-bold text-[#e0f7fa] group-hover/badge:text-white whitespace-nowrap leading-tight">
+                          {badge.shortName || badge.displayName}
+                        </span>
+                        <span className="text-[9px] sm:text-[10px] font-mono text-[#ff00ff]/80 whitespace-nowrap leading-tight mt-0.5">
+                          {badge.creationDate || (badge.category === 'DCC' ? 'Daily Medal' : 'Annual Medal')}
+                        </span>
+                      </div>
+                    </a>
+                  );
+
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5 }}
+                      className="absolute bottom-2.5 sm:bottom-3 inset-x-3 sm:inset-x-6 z-20 pointer-events-auto"
+                    >
+                      <div className="flex items-center justify-between px-2 mb-1">
+                        <span className="text-[9px] sm:text-[10px] font-bold font-mono text-[#ff00ff] uppercase tracking-widest flex items-center gap-1.5">
+                          <Award className="w-3 h-3" />
+                          Earned Badges ({leetcodeBadges.length})
+                        </span>
+                        <span className="text-[8px] sm:text-[9px] font-mono text-[#80deea]/70 hidden sm:flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#ff00ff] animate-pulse" />
+                          Floating L→R • Hover to pause
+                        </span>
+                      </div>
+
+                      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+                        <div className="flex overflow-hidden pause-on-hover select-none py-2">
+                          <div
+                            className="flex shrink-0 gap-3 pr-3 animate-float-gallery-ltr"
+                            style={{ animationDuration: trackDuration }}
+                          >
+                            {trackBadges.map((badge, idx) => renderBadgeCard(badge, `lc-track1-${badge.id}-${idx}`))}
+                          </div>
+                          <div
+                            className="flex shrink-0 gap-3 pr-3 animate-float-gallery-ltr"
+                            aria-hidden="true"
+                            style={{ animationDuration: trackDuration }}
+                          >
+                            {trackBadges.map((badge, idx) => renderBadgeCard(badge, `lc-track2-${badge.id}-${idx}`))}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
               </div>
             </motion.div>
           )}

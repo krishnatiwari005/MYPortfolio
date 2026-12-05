@@ -1,3 +1,15 @@
+export interface LeetCodeBadge {
+  id: string;
+  name: string;
+  shortName: string;
+  displayName: string;
+  icon: string;
+  iconGif?: string;
+  hoverText?: string;
+  creationDate?: string;
+  category?: string;
+}
+
 export interface LeetCodeStats {
   username: string;
   totalSolved: number;
@@ -12,8 +24,16 @@ export interface LeetCodeStats {
   contestGlobalRanking: number;
   contestTopPercentage: number;
   badges: string[];
+  badgeDetails: LeetCodeBadge[];
   profileUrl: string;
   fetchedAt: string;
+}
+
+function normalizeLeetCodeAssetUrl(url?: string | null): string {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  if (url.startsWith('/')) return `https://leetcode.com${url}`;
+  return `https://leetcode.com/${url}`;
 }
 
 // In-memory cache to prevent spamming LeetCode API on every chat message while staying fresh (5 min TTL)
@@ -45,7 +65,20 @@ export async function getLiveLeetCodeStats(urlOrUsername?: string | null): Promi
           reputation
         }
         badges {
+          id
+          name
+          shortName
           displayName
+          icon
+          hoverText
+          creationDate
+          category
+          medal {
+            slug
+            config {
+              iconGif
+            }
+          }
         }
         submitStats: submitStatsGlobal {
           acSubmissionNum {
@@ -66,13 +99,14 @@ export async function getLiveLeetCodeStats(urlOrUsername?: string | null): Promi
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), 6000);
 
     const res = await fetch('https://leetcode.com/graphql', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Referer: 'https://leetcode.com',
+        Origin: 'https://leetcode.com',
         'User-Agent':
           'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
       },
@@ -105,9 +139,38 @@ export async function getLiveLeetCodeStats(urlOrUsername?: string | null): Promi
 
     const contest = json?.data?.userContestRanking || {};
 
-    const badges = Array.isArray(matchedUser.badges)
-      ? matchedUser.badges.map((b: { displayName: string }) => b.displayName).filter(Boolean)
-      : [];
+    interface RawBadge {
+      id?: string;
+      name?: string;
+      shortName?: string;
+      displayName?: string;
+      icon?: string;
+      hoverText?: string;
+      creationDate?: string;
+      category?: string;
+      medal?: {
+        slug?: string;
+        config?: {
+          iconGif?: string;
+        };
+      };
+    }
+
+    const rawBadges: RawBadge[] = Array.isArray(matchedUser.badges) ? matchedUser.badges : [];
+    const badges = rawBadges.map((b) => b.displayName || '').filter(Boolean);
+    const badgeDetails: LeetCodeBadge[] = rawBadges
+      .map((b, idx): LeetCodeBadge => ({
+        id: b.id || `${idx}-${b.shortName || b.displayName || 'badge'}`,
+        name: b.name || '',
+        shortName: b.shortName || b.displayName || '',
+        displayName: b.displayName || b.shortName || '',
+        icon: normalizeLeetCodeAssetUrl(b.icon),
+        iconGif: b.medal?.config?.iconGif ? normalizeLeetCodeAssetUrl(b.medal.config.iconGif) : undefined,
+        hoverText: b.hoverText || b.displayName || b.shortName || '',
+        creationDate: b.creationDate || '',
+        category: b.category || '',
+      }))
+      .filter((b) => Boolean(b.icon && b.displayName));
 
     const stats: LeetCodeStats = {
       username: matchedUser.username || username,
@@ -123,6 +186,7 @@ export async function getLiveLeetCodeStats(urlOrUsername?: string | null): Promi
       contestGlobalRanking: contest.globalRanking || 0,
       contestTopPercentage: contest.topPercentage || 0,
       badges,
+      badgeDetails,
       profileUrl: `https://leetcode.com/u/${matchedUser.username || username}/`,
       fetchedAt: new Date().toISOString(),
     };
@@ -133,4 +197,9 @@ export async function getLiveLeetCodeStats(urlOrUsername?: string | null): Promi
     console.error('[LeetCode API Error]:', error);
     return cache?.data ?? null;
   }
+}
+
+export async function getLiveLeetCodeBadges(urlOrUsername?: string | null): Promise<LeetCodeBadge[]> {
+  const stats = await getLiveLeetCodeStats(urlOrUsername);
+  return stats?.badgeDetails ?? [];
 }
