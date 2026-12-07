@@ -6,6 +6,7 @@ import { useAdminAuth } from '@/hooks/useAdminAuth';
 
 // Components
 import FloatingNav from './FloatingNav';
+import TopRightResumeAgent from './TopRightResumeAgent';
 import HeroSection from './Hero';
 import AboutSection from './About';
 import SkillsSection from './Skills';
@@ -122,7 +123,16 @@ export default function PortfolioClient({
       <GeometricBackground />
 
       {/* Floating Navigation Header */}
-      <FloatingNav initials={initials} logoUrl={hero?.photo_url || undefined} onHireMeClick={handleHireMeClick} panelOpen={panelOpen} />
+      <FloatingNav
+        initials={initials}
+        logoUrl={hero?.photo_url || undefined}
+        onHireMeClick={handleHireMeClick}
+        panelOpen={panelOpen}
+        welcomeComplete={!showWelcome}
+      />
+
+      {/* Top-Right Resume AI Agent Launcher (Desktop) */}
+      <TopRightResumeAgent welcomeComplete={!showWelcome} panelOpen={panelOpen} variant="desktop-floating" />
 
       {/* Main Content Area: dynamically scales down width on desktop when panel is open */}
       <motion.div

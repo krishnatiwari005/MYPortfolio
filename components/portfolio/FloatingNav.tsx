@@ -20,15 +20,17 @@ import {
   Sparkles, 
   ChevronRight 
 } from 'lucide-react';
+import TopRightResumeAgent from './TopRightResumeAgent';
 
 export interface FloatingNavProps {
   initials?: string;
   logoUrl?: string;
   onHireMeClick: () => void;
   panelOpen?: boolean;
+  welcomeComplete?: boolean;
 }
 
-export const FloatingNav = ({ initials = 'JD', logoUrl, onHireMeClick, panelOpen = false }: FloatingNavProps) => {
+export const FloatingNav = ({ initials = 'JD', logoUrl, onHireMeClick, panelOpen = false, welcomeComplete = true }: FloatingNavProps) => {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -141,27 +143,30 @@ export const FloatingNav = ({ initials = 'JD', logoUrl, onHireMeClick, panelOpen
           {/* Center: Logo / Avatar (Scroll to Top) */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 cursor-pointer active:scale-95 transition-transform"
+            className="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform min-w-0"
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-r from-[#00b4d8] to-[#00e5ff] text-[#000d1a] flex items-center justify-center text-xs font-black font-display shadow-[0_0_12px_rgba(0,229,255,0.6)] overflow-hidden">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-r from-[#00b4d8] to-[#00e5ff] text-[#000d1a] flex items-center justify-center text-xs font-black font-display shadow-[0_0_12px_rgba(0,229,255,0.6)] overflow-hidden shrink-0">
               {logoUrl ? (
                 <img src={logoUrl} alt="Logo" className="w-full h-full object-cover" />
               ) : (
                 initials
               )}
             </div>
-            <span className="font-display font-bold text-xs text-[#e0f7fa] tracking-wide">
+            <span className="font-display font-bold text-[11px] sm:text-xs text-[#e0f7fa] tracking-wide truncate">
               Krishna <span className="text-[#00e5ff]">Tiwari</span>
             </span>
           </button>
 
-          {/* Right: Quick Hire Me Button */}
-          <button
-            onClick={onHireMeClick}
-            className="btn-cyber px-3 py-1.5 rounded-full text-[10px] uppercase font-bold tracking-wider shrink-0 active:scale-95 transition-all shadow-[0_0_12px_rgba(0,229,255,0.3)]"
-          >
-            Hire Me
-          </button>
+          {/* Right: Resume AI Agent Face + Quick Hire Me Button */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <TopRightResumeAgent welcomeComplete={welcomeComplete} variant="mobile-inline" />
+            <button
+              onClick={onHireMeClick}
+              className="btn-cyber px-2.5 sm:px-3 py-1.5 rounded-full text-[10px] uppercase font-bold tracking-wider shrink-0 active:scale-95 transition-all shadow-[0_0_12px_rgba(0,229,255,0.3)]"
+            >
+              Hire Me
+            </button>
+          </div>
         </header>
       </div>
 

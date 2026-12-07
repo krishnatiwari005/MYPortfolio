@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   MessageSquare,
   X,
@@ -47,6 +48,7 @@ function getAudioExtension(mimeType: string): string {
 }
 
 export default function ChatBot() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [agentMode, setAgentMode] = useState<AgentMode>('chat');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -1068,6 +1070,10 @@ export default function ChatBot() {
     thinking: 'Thinking...',
     speaking: 'Speaking...',
   };
+
+  if (pathname?.startsWith('/resume')) {
+    return null;
+  }
 
   return (
     <div ref={containerRef} className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">

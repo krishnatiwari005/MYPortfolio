@@ -2,15 +2,17 @@
 // Cache-bust: cyberpunk-resume-v2-mobile-compact
 
 import { Resume } from '@/types';
-import { FileDown, Eye, FileText, Cpu, Terminal } from 'lucide-react';
+import { FileDown, Eye, FileText, Cpu, Terminal, Bot } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 
 export interface ResumeSectionProps {
   data: Resume | null;
 }
 
 export const ResumeSection = ({ data }: ResumeSectionProps) => {
+  const router = useRouter();
   if (!data) return null;
 
   return (
@@ -148,15 +150,22 @@ export const ResumeSection = ({ data }: ResumeSectionProps) => {
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <button
+                  onClick={() => router.push('/resume?agent=1')}
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-[#00ff88]/15 hover:bg-[#00ff88]/30 border border-[#00ff88] text-[#00ff88] hover:text-white font-mono font-bold text-xs uppercase tracking-widest transition-all active:scale-95 shadow-[0_0_15px_rgba(0,255,136,0.2)] cursor-pointer"
+                  style={{ clipPath: 'polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)' }}
+                >
+                  <Bot className="w-3.5 h-3.5" /> Read via AI Agent
+                </button>
+                <button
                   onClick={() => window.open('/resume', '_blank')}
-                  className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-[#00e5ff]/10 hover:bg-[#00e5ff]/25 border border-[#00e5ff] text-[#00e5ff] hover:text-white font-mono font-bold text-xs uppercase tracking-widest transition-all active:scale-95 shadow-[0_0_15px_rgba(0,229,255,0.2)]"
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-[#00e5ff]/10 hover:bg-[#00e5ff]/25 border border-[#00e5ff] text-[#00e5ff] hover:text-white font-mono font-bold text-xs uppercase tracking-widest transition-all active:scale-95 shadow-[0_0_15px_rgba(0,229,255,0.2)] cursor-pointer"
                   style={{ clipPath: 'polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)' }}
                 >
                   <Eye className="w-3.5 h-3.5" /> View in Viewer
                 </button>
                 <button
                   onClick={() => window.open(data.file_url, '_blank')}
-                  className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-[#ff00ff]/10 hover:bg-[#ff00ff]/25 border border-[#ff00ff] text-[#ff00ff] hover:text-white font-mono font-bold text-xs uppercase tracking-widest transition-all active:scale-95 shadow-[0_0_15px_rgba(255,0,255,0.2)]"
+                  className="flex-1 flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-[#ff00ff]/10 hover:bg-[#ff00ff]/25 border border-[#ff00ff] text-[#ff00ff] hover:text-white font-mono font-bold text-xs uppercase tracking-widest transition-all active:scale-95 shadow-[0_0_15px_rgba(255,0,255,0.2)] cursor-pointer"
                   style={{ clipPath: 'polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)' }}
                 >
                   <FileDown className="w-3.5 h-3.5" /> Download PDF
