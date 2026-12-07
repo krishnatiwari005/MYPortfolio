@@ -112,7 +112,8 @@ export default function PortfolioClient({
       <AnimatePresence>
         {showWelcome && (
           <WelcomeScreen
-            name={hero?.name || 'Portfolio'}
+            name={hero?.name || 'Krishna Tiwari'}
+            role={hero?.role}
             onComplete={() => setShowWelcome(false)}
           />
         )}
