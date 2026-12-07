@@ -346,27 +346,27 @@ export const ExperienceSection = ({ experiences }: ExperienceSectionProps) => {
 
                         {/* Certificate / Credential Footer */}
                         {hasCert && (
-                          <div className="mt-6 pt-4 border-t border-[rgba(0,229,255,0.1)] flex flex-row items-center gap-4 relative z-10">
+                          <div className="mt-6 pt-4 border-t border-[rgba(0,229,255,0.1)] flex flex-wrap items-center gap-2.5 sm:gap-4 relative z-10">
                             {/* Certificate of Completion direct link */}
                             {exp.certificate_url && (
                               <button
                                 type="button"
                                 onClick={() => setActiveModal({ exp, type: 'certificate' })}
-                                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#00ff88] hover:text-white hover:bg-[#00ff88]/20 px-3 py-1.5 border border-[#00ff88]/30 transition-colors"
+                                className="inline-flex items-center justify-center gap-1.5 max-w-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest text-[#00ff88] hover:text-white hover:bg-[#00ff88]/20 px-2.5 sm:px-3 py-1.5 border border-[#00ff88]/30 transition-colors cursor-pointer"
                               >
-                                <Award className="w-3.5 h-3.5" />
+                                <Award className="w-3.5 h-3.5 shrink-0" />
                                 <span>Verify Certificate</span>
                               </button>
                             )}
 
-                            {/* Verify Reference Credential â†’ opens modal with offer letter */}
+                            {/* Verify Reference Credential -> opens modal with offer letter */}
                             {exp.certificate_file_url && (
                               <button
                                 type="button"
                                 onClick={() => setActiveModal({ exp, type: 'document' })}
-                                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#00e5ff] hover:text-white hover:bg-[#00e5ff]/20 px-3 py-1.5 border border-[#00e5ff]/30 transition-colors"
+                                className="inline-flex items-center justify-center gap-1.5 max-w-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest text-[#00e5ff] hover:text-white hover:bg-[#00e5ff]/20 px-2.5 sm:px-3 py-1.5 border border-[#00e5ff]/30 transition-colors cursor-pointer"
                               >
-                                <ShieldCheck className="w-3.5 h-3.5" />
+                                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                                 <span>View Document</span>
                               </button>
                             )}
